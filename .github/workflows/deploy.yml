@@ -1,3 +1,4 @@
+
 name: Deploy
 
 on:
@@ -23,22 +24,29 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - uses: actions/configure-pages@v5
+
       - run: npm ci
+
       - run: npm run typecheck
-      - run: npm run build
+
+      - name: Build static website
+        run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
 
-      - run: touch out/.nojekyll
+      - name: Disable Jekyll
+        run: touch out/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -46,8 +54,7 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          preview: ${{ github.event_name == 'pull_request' }}
+
       - name: Output deployed URL
         run: |
           echo "Deployed URL: ${{ steps.deployment.outputs.page_url }}"
