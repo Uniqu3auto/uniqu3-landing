@@ -44,7 +44,7 @@ export function SplashScreen() {
       tabIndex={0}
       autoFocus
       role="region"
-      aria-label="UNIQU3 Mobile Mechanics. Swipe Left For Mechanics. Swipe Right For Customers."
+      aria-label="Swipe Left For Mechanics. Swipe Right For Customers."
     >
       <img
         src="/brand/splash.jpg"
@@ -53,9 +53,9 @@ export function SplashScreen() {
       />
       <div className="splash-logo">
         <div className="splash-logo-frame">
-          <img src="/brand/logo.png" alt="UNIQU3 Mobile Mechanics" />
+          <img className="notranslate" translate="no" src="/brand/logo.png" alt="UNIQU3 Mobile Mechanics" />
           {hint ? null : (
-            <p className="splash-tap" data-testid="tap-to-sign-in" aria-hidden={false}>
+            <p className="splash-tap" data-testid="tap-to-sign-in">
               Tap To Sign In
             </p>
           )}

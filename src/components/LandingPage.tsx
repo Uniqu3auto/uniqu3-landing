@@ -36,7 +36,7 @@ const wordmark = (
     <span className="tile grid size-9 place-items-center rounded-full text-white">
       <Wrench className="size-5" />
     </span>
-    <span className="text-gradient text-xl font-extrabold tracking-tight">UNIQU3</span>
+    <span className="notranslate text-gradient text-xl font-extrabold tracking-tight" translate="no">UNIQU3</span>
   </span>
 );
 

@@ -61,7 +61,7 @@ export function BookPage({ role }: { role: Role }) {
 
   return (
     <AuthCard role={role}>
-      <a className="card-brand" href={`/${role}`}>Uniqu3</a>
+      <a className="card-brand notranslate" translate="no" href={`/${role}`}>Uniqu3</a>
       <h1>{role === "customer" ? "Request service" : "Go on call"}</h1>
       {blocked ? (
         <div data-testid="availability">

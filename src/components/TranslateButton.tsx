@@ -48,6 +48,195 @@ function savedLang(): string {
   return readCookieLang() ?? "en";
 }
 
+
+let currentLang = "en";
+let sweeping = false;
+let sweepTimer: number | null = null;
+
+function isTranslated(node: Node): boolean {
+  const el = node.parentElement;
+  return !!el && !!el.closest("font");
+}
+
+function skipNode(node: Node): boolean {
+  const el = node.parentElement;
+  if (!el) return true;
+  if (el.closest('.notranslate,[translate="no"],.translate-widget,.uniqu3-attr-source,script,style,noscript')) return true;
+  if (el.closest('[id^="goog-gt-"],[class*="goog-tooltip"],[class*="VIpgJd"]')) return true;
+  if (el.closest("select")) return true;
+  return false;
+}
+
+/** Text nodes that still need translating (not yet wrapped by Google). */
+function pendingTextNodes(): Text[] {
+  const out: Text[] = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n: Node | null;
+  while ((n = walker.nextNode())) {
+    const t = n.textContent?.trim() ?? "";
+    if (t.length < 2 || !/\p{L}/u.test(t)) continue;
+    if (skipNode(n) || isTranslated(n)) continue;
+    out.push(n as Text);
+  }
+  return out;
+}
+
+function pendingAttributes(): Element[] {
+  return [...document.querySelectorAll("[placeholder],[aria-label],[alt],[title]")].filter((el) => {
+    if (el.closest('.notranslate,[translate="no"],.translate-widget,.uniqu3-attr-source')) return false;
+    if (el.closest('[id^="goog-gt-"],[class*="goog-"],[class*="VIpgJd"]')) return false;
+    return !el.hasAttribute("data-uniqu3-attr-translated");
+  });
+}
+
+const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+
+/** Waits until check() is true, polling every 150 ms, up to maxMs. */
+async function waitFor(check: () => boolean, maxMs: number, minMs = 0) {
+  const start = Date.now();
+  await sleep(minMs);
+  while (!check() && Date.now() - start < maxMs) await sleep(150);
+}
+
+function setCombo(combo: HTMLSelectElement, value: string) {
+  combo.value = value;
+  combo.dispatchEvent(new Event("change"));
+}
+
+/**
+ * Google Translate only translates content near the screen, and it can skip
+ * placeholder / aria-label / alt / title attributes and text added after its
+ * first pass. This finishes the job:
+ *  - Attributes are copied into hidden text that Google translates, then
+ *    copied back.
+ *  - If untranslated text is off screen, the page is shrunk for a moment so
+ *    everything counts as on screen.
+ *  - If text is still untranslated, switching to another language and back
+ *    makes Google translate the whole page again.
+ * The page is hidden (opacity 0) only while it is shrunk or showing the other
+ * language, and each wait ends as soon as the translation is done.
+ */
+async function translateEverything() {
+  if (currentLang === "en" || sweeping) return;
+  const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+  if (!combo) {
+    scheduleTranslateAll(1000);
+    return;
+  }
+  const pending = pendingTextNodes();
+  const attrs = pendingAttributes();
+  if (pending.length === 0 && attrs.length === 0) {
+    keepTitle();
+    return;
+  }
+  sweeping = true;
+  const holders: { el: Element; attr: string; span: HTMLSpanElement }[] = [];
+  const styles: HTMLStyleElement[] = [];
+  const addStyle = (css: string) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+    styles.push(style);
+  };
+  const done = () => pendingTextNodes().length === 0 && holders.every((h) => !!h.span.querySelector("font"));
+  try {
+    for (const el of attrs) {
+      for (const attr of ["placeholder", "aria-label", "alt", "title"]) {
+        const v = el.getAttribute(attr);
+        if (!v || !/\p{L}/u.test(v)) continue;
+        const span = document.createElement("span");
+        span.className = "uniqu3-attr-source";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = v;
+        document.body.appendChild(span);
+        holders.push({ el, attr, span });
+      }
+      el.setAttribute("data-uniqu3-attr-translated", "1");
+    }
+    // Give Google's normal pass a moment before stepping in.
+    await waitFor(done, 1500, 400);
+    if (!done()) {
+      const vh = window.innerHeight;
+      const offscreen = pendingTextNodes().some((n) => {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        const rect = r.getBoundingClientRect();
+        return rect.height > 0 && (rect.bottom < 0 || rect.top > vh);
+      });
+      if (offscreen || holders.some((h) => !h.span.querySelector("font"))) {
+        addStyle("body{opacity:0 !important}");
+        addStyle("body{zoom:0.02 !important}");
+        await waitFor(done, 2500, 500);
+        // Remove the shrink but keep the page hidden until any language flip is over.
+        styles.pop()?.remove();
+      }
+    }
+    if (!done() && currentLang !== "en") {
+      addStyle("body{opacity:0 !important}");
+      const other = currentLang === "fr" ? "es" : "fr";
+      setCombo(combo, other);
+      await sleep(700);
+      setCombo(combo, currentLang);
+      await waitFor(done, 4000, 600);
+    }
+    // Never leave the page in the helper language.
+    if (combo.value !== currentLang && currentLang !== "en") setCombo(combo, currentLang);
+    await sleep(150);
+    for (const h of holders) {
+      const translated = h.span.textContent?.trim();
+      if (translated) h.el.setAttribute(h.attr, translated);
+      h.span.remove();
+    }
+  } finally {
+    for (const s of styles) s.remove();
+    sweeping = false;
+    keepTitle();
+  }
+}
+
+/**
+ * The browser tab title "UNIQU3 — Mobile Mechanics" carries the tagline, so it
+ * stays in English. Other titles may be translated by Google.
+ */
+const TAGLINE_TITLE = "UNIQU3 — Mobile Mechanics";
+const TAGLINE_TITLE_PATHS = new Set([
+  "/",
+  "/404",
+  "/account",
+  "/book",
+  "/book/confirmation",
+  "/bookings",
+  "/browse/categories",
+  "/browse/mobile",
+  "/browse/popular",
+  "/browse/quick",
+  "/browse/road-trip",
+  "/browse/winter",
+  "/describe",
+  "/inbox",
+  "/legal/privacy",
+  "/legal/terms",
+  "/login",
+  "/preview/on-the-way",
+  "/search",
+]);
+function keepTitle() {
+  if (currentLang === "en") return;
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (TAGLINE_TITLE_PATHS.has(path) && document.title !== TAGLINE_TITLE) document.title = TAGLINE_TITLE;
+  // The /home tab title is just the brand, which Google can transliterate (中文 "优尼克3").
+  if (path === "/home" && document.title !== "UNIQU3") document.title = "UNIQU3";
+}
+
+function scheduleTranslateAll(delay = 800) {
+  if (currentLang === "en") return;
+  if (sweepTimer !== null) window.clearTimeout(sweepTimer);
+  sweepTimer = window.setTimeout(() => {
+    sweepTimer = null;
+    void translateEverything();
+  }, delay);
+}
+
 let scriptRequested = false;
 
 function loadGoogleTranslate() {
@@ -68,7 +257,7 @@ function loadGoogleTranslate() {
 function applyLanguage(lang: string, attempt = 0) {
   const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
   if (!combo) {
-    if (attempt < 40) window.setTimeout(() => applyLanguage(lang, attempt + 1), 250);
+    if (attempt < 120) window.setTimeout(() => applyLanguage(lang, attempt + 1), 250);
     return;
   }
   const target = lang === "en" ? "" : lang;
@@ -92,6 +281,26 @@ export function TranslateButton() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState("en");
   const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    currentLang = lang;
+  }, [lang]);
+
+  // Translate off-screen text, attributes, and text added later (results, errors, route changes).
+  useEffect(() => {
+    if (lang === "en") return;
+    scheduleTranslateAll(1500);
+    const observer = new MutationObserver((records) => {
+      if (sweeping) return;
+      const relevant = records.some((r) => {
+        const t = r.target instanceof Element ? r.target : r.target.parentElement;
+        return !t || !t.closest(".translate-widget,.uniqu3-attr-source");
+      });
+      if (relevant) scheduleTranslateAll(900);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [lang, pathname]);
 
   useEffect(() => {
     const current = savedLang();

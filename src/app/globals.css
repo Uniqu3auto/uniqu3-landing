@@ -947,3 +947,21 @@ body:has(nav[aria-label] .tab-bar) .translate-widget {
   width: 100%;
   font-size: 14px;
 }
+
+.uniqu3-attr-source {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Translated swipe lines are longer than the English ones; let them wrap instead of running off screen. */
+html.translated-ltr .splash-hint-line,
+html.translated-rtl .splash-hint-line,
+html.translated-ltr .swipe-hint,
+html.translated-rtl .swipe-hint {
+  white-space: normal;
+  text-wrap: balance;
+}

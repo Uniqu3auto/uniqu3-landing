@@ -110,7 +110,7 @@ export function ProfileEditor({ role }: { role: Role }) {
   return (
     <AuthCard role={role}>
       <div className="card-top">
-        <a className="card-brand" href={`/${role}`}>Uniqu3</a>
+        <a className="card-brand notranslate" translate="no" href={`/${role}`}>Uniqu3</a>
       </div>
       <p className="role-label">{role}</p>
       <h1>Profile</h1>

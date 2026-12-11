@@ -121,7 +121,7 @@ export function RoleAuth({
     <div id="main" data-theme={mechanic ? "mechanic" : "customer"} className={`${shell} min-h-dvh px-5 py-8`}>
       <div className="mx-auto w-full max-w-[440px]">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold">
+          <p className="notranslate text-sm font-semibold" translate="no">
             Uniqu<span className="text-gold">3</span>
           </p>
           <Link href="/login" className="text-sm">

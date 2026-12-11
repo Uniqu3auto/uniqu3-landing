@@ -140,7 +140,7 @@ export function GuestZipScreen() {
   return (
     <AuthCard role="customer">
       <div className="card-top">
-        <a className="card-brand" href="/">Uniqu3</a>
+        <a className="card-brand notranslate" translate="no" href="/">Uniqu3</a>
         <a className="switch-role" href="/login/customer">Sign in</a>
       </div>
       <h1>Your ZIP code</h1>

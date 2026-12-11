@@ -18,7 +18,7 @@ export function CardHeader({ role }: { role: Role }) {
   const other = role === "customer" ? "mechanic" : "customer";
   return (
     <div className="card-top">
-      <a className="card-brand" href="/home">
+      <a className="card-brand notranslate" translate="no" href="/home">
         Uniqu3
       </a>
       <a className="switch-role" href={`/login/${other}`}>

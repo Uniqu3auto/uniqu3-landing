@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-gold/40 bg-white text-[#292b26]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-[1.4fr_1fr]">
         <div>
-          <p className="text-lg font-semibold">
+          <p className="notranslate text-lg font-semibold" translate="no">
             UNIQU<span className="text-gold">3</span>
           </p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ash">{TAGLINE}</p>

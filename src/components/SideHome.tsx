@@ -66,7 +66,7 @@ export function SideHome({ role }: { role: Role }) {
     <main className={role === "customer" ? "page-customer" : "page-mechanic"}>
       <section className="auth-card">
         <div className="card-top">
-          <a className="card-brand" href="/home">Uniqu3</a>
+          <a className="card-brand notranslate" translate="no" href="/home">Uniqu3</a>
           {signedIn ? <button type="button" className="text-button" onClick={() => void logout()}>Log out</button> : null}
         </div>
         <p className="role-label">{role}</p>

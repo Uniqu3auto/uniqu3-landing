@@ -106,7 +106,8 @@ export function Splash() {
     >
       <Streaks />
       <div
-        className="splash-mark"
+        className="splash-mark notranslate"
+        translate="no"
         style={{
           transform: reduceMotion ? "translate3d(0, -50%, 0)" : `translate3d(${dx}px, -50%, 0)`,
           transition: dragging || reduceMotion ? "none" : "transform 280ms cubic-bezier(.2,.8,.2,1)",
