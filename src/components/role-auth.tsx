@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { roleLabel, type AccountRole } from "@/lib/account-role";
 import { COMING_SOON_SIGN_IN } from "@/lib/copy";
+import { startGoogleSignIn } from "@/lib/google-signin";
 import { getSupabase } from "@/lib/supabase";
 
 type Mode = "signin" | "signup";
@@ -34,6 +35,17 @@ export function RoleAuth({
   function soon() {
     setError("");
     setNote(COMING_SOON_SIGN_IN);
+  }
+
+  async function onGoogle() {
+    setError("");
+    setNote("");
+    setPending(true);
+    const message = await startGoogleSignIn(role);
+    if (message) {
+      setPending(false);
+      setError(message);
+    }
   }
 
   async function onEmail(event: React.FormEvent) {
@@ -132,7 +144,7 @@ export function RoleAuth({
         <div className="auth-panel mt-3 rounded-3xl p-6" data-testid={`${role}-${mode === "signup" ? "create" : "signin"}`}>
           <h1 className="text-2xl font-semibold">{mode === "signin" ? "Sign in" : "Create account"}</h1>
           <div className="mt-5 space-y-3">
-            <button type="button" className="auth-social" onClick={soon}>
+            <button type="button" className="auth-social" onClick={() => void onGoogle()} disabled={pending}>
               <img className="auth-brand auth-brand-google" src="/brand/signin/google-g.svg" alt="" aria-hidden />
               Continue with Google
             </button>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AuthCard, CardHeader } from "@/components/AuthCard";
 import { useAuth } from "@/lib/auth";
 import { COMING_SOON_SIGN_IN } from "@/lib/copy";
+import { startGoogleSignIn } from "@/lib/google-signin";
 import { getSupabase } from "@/lib/supabase";
 import type { Role } from "@/lib/types";
 
@@ -81,7 +82,25 @@ export function SignIn({ role }: { role: Role }) {
       {!configured ? <p className="form-error">Account service isn&apos;t configured for this build.</p> : null}
       <div className="social-list">
         {SOCIAL.map(([mark, label]) => (
-          <button key={label} type="button" className="social" onClick={() => setSoon(true)}>
+          <button
+            key={label}
+            type="button"
+            className="social"
+            onClick={() => {
+              if (mark !== "G") {
+                setSoon(true);
+                return;
+              }
+              setSoon(false);
+              setPending(true);
+              void startGoogleSignIn(role).then((message) => {
+                if (message) {
+                  setPending(false);
+                  setError(message);
+                }
+              });
+            }}
+          >
             <span className="social-mark">{mark}</span>
             <span>{label}</span>
             <span />
