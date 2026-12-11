@@ -4,7 +4,7 @@ The owner approved these screens. This build matches the reference images in the
 
 | Page | Route | Status |
 | --- | --- | --- |
-| First-touch splash | `/` and `/login` | Approved |
+| First-touch splash | `/` (same screen at `/login`) | Approved |
 | Customer sign-in | `/login/customer` | Approved |
 | Mechanic sign-in | `/login/mechanic` | Approved |
 
@@ -18,7 +18,7 @@ These pages were brought over from the app export and adapted for the static sit
 
 | Page | Route |
 | --- | --- |
-| Marketing home | `/` |
+| Marketing home | `/home` |
 | Create account | `/login/customer/create-account`, `/login/mechanic/create-account` |
 | Forgot and reset password | `/login/customer/forgot-password`, `/login/mechanic/forgot-password`, and the reset pages |
 | ZIP code and result | `/login/customer/zip`, `/login/mechanic/zip` |

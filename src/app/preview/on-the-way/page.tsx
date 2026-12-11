@@ -58,7 +58,7 @@ function Body() {
           </div>
         </div>
       </section>
-      <Link href="/" className="btn-ghost mt-6">
+      <Link href="/home" className="btn-ghost mt-6">
         Back home
       </Link>
     </main>

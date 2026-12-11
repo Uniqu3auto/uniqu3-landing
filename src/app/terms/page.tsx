@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Terms — UNIQU3" };
 export default function TermsPage() {
   return (
     <main className="legal-page">
-      <a href="/">Uniqu3</a>
+      <a href="/home">Uniqu3</a>
       <h1>Terms</h1>
       <p>
         UNIQU3 is not taking repair jobs yet. Creating an account registers your interest and your

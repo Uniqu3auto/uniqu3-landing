@@ -44,7 +44,7 @@ test.afterAll(async () => {
 });
 
 test("splash hides the swipe line until the first touch", async ({ page }) => {
-  await page.goto("/login");
+  await page.goto("/");
   await expect(page.getByRole("img", { name: "UNIQU3 Mobile Mechanics" })).toBeVisible();
   await expect(page.getByText("Browse without signing in")).toBeVisible();
   await expect(page.getByText("© 2026 Uniqu3 Auto. All Rights Reserved.")).toBeVisible();
@@ -68,10 +68,17 @@ test("splash hides the swipe line until the first touch", async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
   expect(overflow).toBe(true);
   await page.screenshot({ path: `${artifacts}/splash-after-touch-320.png` });
+
+  await page.goto("/login");
+  await expect(page.getByTestId("swipe-hint")).toHaveCount(0);
+  await expect(page.getByRole("img", { name: "UNIQU3 Mobile Mechanics" })).toBeVisible();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Browse without signing in" }).click();
+  await expect(page).toHaveURL(/\/home\/?$/);
 });
 
 test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) => {
-  await page.goto("/login");
+  await page.goto("/");
   const box = await page.locator("main.splash").boundingBox();
   if (!box) throw new Error("splash missing");
   const y = box.y + 220;
@@ -81,7 +88,7 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
   await page.mouse.move(x + 48, y, { steps: 6 });
   await shot(page, "splash-mid-swipe-390");
   await page.mouse.up();
-  await expect(page).toHaveURL(/\/login\/?$/);
+  await expect(page).toHaveURL(/http:\/\/127\.0\.0\.1:3000\/?$/);
 
   await page.mouse.move(x, y);
   await page.mouse.down();
@@ -89,25 +96,25 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
   await page.mouse.up();
   await expect(page).toHaveURL(/\/login\/customer/);
 
-  await page.goto("/login");
+  await page.goto("/");
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x - 140, y, { steps: 8 });
   await page.mouse.up();
   await expect(page).toHaveURL(/\/login\/mechanic/);
 
-  await page.goto("/login");
+  await page.goto("/");
   await page.keyboard.press("ArrowRight");
   await expect(page).toHaveURL(/\/login\/customer/);
-  await page.goto("/login");
+  await page.goto("/");
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/\/login\/mechanic/);
 
-  await page.goto("/login");
+  await page.goto("/");
   await reveal(page);
   await page.getByRole("button", { name: "Customer" }).click();
   await expect(page).toHaveURL(/\/login\/customer/);
-  await page.goto("/login");
+  await page.goto("/");
   await reveal(page);
   await page.getByRole("button", { name: "Mechanic" }).click();
   await expect(page).toHaveURL(/\/login\/mechanic/);
@@ -115,7 +122,7 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
 
 test("reduced motion still navigates on a swipe", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/login");
+  await page.goto("/");
   const box = await page.locator("main.splash").boundingBox();
   if (!box) throw new Error("splash missing");
   const y = box.y + 220;
@@ -349,7 +356,7 @@ test("page visits store a source and never a full referrer", async ({ browser })
 
 test("ported pages at 390px", async ({ page }) => {
   const pages: [string, string][] = [
-    ["/", "home-390"],
+    ["/home", "home-390"],
     ["/search", "search-390"],
     ["/describe", "describe-390"],
     ["/book", "book-step-1-390"],

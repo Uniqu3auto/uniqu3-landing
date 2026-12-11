@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
-  { href: "/", label: "Home", icon: "home" },
+  { href: "/home", label: "Home", icon: "home" },
   { href: "/search", label: "Search", icon: "search" },
   { href: "/bookings", label: "Bookings", icon: "book" },
   { href: "/inbox", label: "Inbox", icon: "inbox" },
@@ -60,7 +60,7 @@ export function TabBar() {
   return (
     <nav className="fixed inset-x-4 bottom-3 z-40 flex justify-around rounded-full border border-gold/50 bg-white px-2 py-2 shadow-md md:hidden" aria-label="Main">
       {TABS.map((tab) => {
-        const active = tab.href === "/" ? path === "/" : path.startsWith(tab.href);
+        const active = tab.href === "/home" ? path === "/home" || path === "/home/" : path.startsWith(tab.href);
         return (
           <Link
             key={tab.href}

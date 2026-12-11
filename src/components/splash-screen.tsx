@@ -94,7 +94,7 @@ export function SplashScreen() {
       <button
         type="button"
         className="absolute inset-x-0 bottom-10 z-20 text-sm text-[#E7E2D6]"
-        onClick={() => router.push("/")}
+        onClick={() => router.push("/home")}
       >
         Browse without signing in
       </button>

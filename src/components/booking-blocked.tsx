@@ -10,7 +10,7 @@ export function BookingBlocked() {
       <p className="mt-6 text-lg leading-relaxed" data-testid="role-message">
         {wrongRoleMessage("mechanic")}
       </p>
-      <Link href="/" className="btn-gold mt-8 inline-flex">
+      <Link href="/home" className="btn-gold mt-8 inline-flex">
         Back home
       </Link>
     </main>

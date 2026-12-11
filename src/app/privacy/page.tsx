@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy — UNIQU3" };
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
-      <a href="/">Uniqu3</a>
+      <a href="/home">Uniqu3</a>
       <h1>Privacy</h1>
       <p>
         UNIQU3 stores the name, email, phone number, and address you submit so the owner can see
