@@ -74,7 +74,7 @@ test("splash hides the swipe line until the first touch", async ({ page }) => {
   await expect(page.getByRole("img", { name: "UNIQU3 Mobile Mechanics" })).toBeVisible();
   await page.goto("/");
   await page.getByRole("button", { name: "Browse without signing in" }).click();
-  await expect(page).toHaveURL(/\/home\/?$/);
+  await expect(page).toHaveURL(/\/zip\/?$/);
 });
 
 test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) => {

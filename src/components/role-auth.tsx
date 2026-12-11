@@ -133,15 +133,20 @@ export function RoleAuth({
           <h1 className="text-2xl font-semibold">{mode === "signin" ? "Sign in" : "Create account"}</h1>
           <div className="mt-5 space-y-3">
             <button type="button" className="auth-social" onClick={soon}>
-              <span aria-hidden>G</span>
+              <img className="auth-brand auth-brand-google" src="/brand/signin/google-g.svg" alt="" aria-hidden />
               Continue with Google
             </button>
             <button type="button" className="auth-social" onClick={soon}>
-              <span aria-hidden>A</span>
+              <img
+                className="auth-brand auth-brand-apple"
+                src={mechanic ? "/brand/signin/apple-white.svg" : "/brand/signin/apple-black.svg"}
+                alt=""
+                aria-hidden
+              />
               Continue with Apple
             </button>
             <button type="button" className="auth-social" onClick={soon}>
-              <span aria-hidden>Y</span>
+              <img className="auth-brand auth-brand-yahoo" src="/brand/signin/yahoo.svg" alt="" aria-hidden />
               Continue with Yahoo
             </button>
             <button type="button" className="auth-social" onClick={soon}>

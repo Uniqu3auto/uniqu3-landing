@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import Script from "next/script";
 
+import { TranslateButton } from "@/components/TranslateButton";
 import { VisitLogger } from "@/components/VisitLogger";
 import { AuthProvider } from "@/lib/auth";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <VisitLogger />
           {children}
+          <TranslateButton />
         </AuthProvider>
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"

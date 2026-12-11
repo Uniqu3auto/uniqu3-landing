@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { LEGAL_FOOTER } from "@/lib/copy";
+import { recordClick } from "@/lib/track-click";
+
+const GUEST_ZIP_PATH = "/zip";
 
 export function SplashScreen() {
   const router = useRouter();
@@ -49,7 +52,14 @@ export function SplashScreen() {
         className={`h-full w-full object-cover object-center ${reduceMotion ? "" : "splash-glow"}`}
       />
       <div className="splash-logo">
-        <img src="/brand/logo.png" alt="UNIQU3 Mobile Mechanics" />
+        <div className="splash-logo-frame">
+          <img src="/brand/logo.png" alt="UNIQU3 Mobile Mechanics" />
+          {hint ? null : (
+            <p className="splash-tap" data-testid="tap-to-sign-in" aria-hidden={false}>
+              Tap To Sign In
+            </p>
+          )}
+        </div>
       </div>
       <div
         className="absolute inset-0 z-10"
@@ -93,8 +103,11 @@ export function SplashScreen() {
       ) : null}
       <button
         type="button"
-        className="absolute inset-x-0 bottom-10 z-20 text-sm text-[#E7E2D6]"
-        onClick={() => router.push("/home")}
+        className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap px-2 text-sm text-[#E7E2D6]"
+        onClick={() => {
+          recordClick("browse_without_signin");
+          router.push(GUEST_ZIP_PATH);
+        }}
       >
         Browse without signing in
       </button>
