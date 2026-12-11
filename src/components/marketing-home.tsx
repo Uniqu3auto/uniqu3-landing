@@ -9,7 +9,7 @@ import { ServiceTiles } from "@/components/service-tiles";
 
 const POINTS = [
   "Mobile service, we come to you",
-  "Serving DC, Maryland and Virginia",
+  "Mobile mechanics across the United States, expanding worldwide.",
   "Book online in minutes",
 ];
 
