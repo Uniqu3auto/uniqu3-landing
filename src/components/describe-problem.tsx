@@ -51,12 +51,12 @@ export function DescribeProblem() {
   return (
     <main className="mx-auto max-w-xl px-5 py-8 pb-28">
       <p className="text-xs uppercase tracking-[0.18em] text-gold">Car problem</p>
-      <h1 className="mt-2 text-3xl font-semibold text-white">Just tell us the problem</h1>
+      <h1 className="mt-2 text-3xl font-semibold text-[#292b26]">Just tell us the problem</h1>
       <p className="mt-3 text-sm leading-relaxed text-ash">
         This matches your words to services UNIQU3 already lists. It is not a diagnosis, and it does not use a paid service.
       </p>
       <form onSubmit={findMatches} className="mt-6 space-y-3" data-testid="describe-form">
-        <label className="block text-sm font-medium text-white">
+        <label className="block text-sm font-medium text-[#292b26]">
           What is the car doing?
           <textarea
             className="textarea mt-2"
@@ -81,14 +81,14 @@ export function DescribeProblem() {
           <p className="mt-1 text-sm text-ash">Tap one to continue the booking. You can still change it.</p>
           <div className="mt-4 space-y-3">
             {matches.map((service) => (
-              <Link key={service.id} href={bookingHref(service.id)} className="block rounded-2xl border border-gold/40 bg-[#292B26] p-4">
-                <p className="font-semibold text-white">{service.name}</p>
+              <Link key={service.id} href={bookingHref(service.id)} className="block rounded-2xl border border-gold/40 bg-white p-4">
+                <p className="font-semibold text-[#292b26]">{service.name}</p>
                 <p className="mt-1 text-sm text-ash">{service.categoryName}</p>
               </Link>
             ))}
             {matches.length === 0 ? <p className="text-sm text-ash">No close name match. You can still send it for diagnosis.</p> : null}
-            <Link href={bookingHref(diagnostic.id, "diagnostics")} className="block rounded-2xl border border-gold bg-[#292B26] p-4">
-              <p className="font-semibold text-white">Not sure, send it to a mechanic for diagnosis</p>
+            <Link href={bookingHref(diagnostic.id, "diagnostics")} className="block rounded-2xl border border-gold bg-white p-4">
+              <p className="font-semibold text-[#292b26]">Not sure, send it to a mechanic for diagnosis</p>
               <p className="mt-1 text-sm text-ash">{diagnostic.name}</p>
             </Link>
           </div>

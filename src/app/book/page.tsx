@@ -11,7 +11,7 @@ function BookInner() {
   const params = useSearchParams();
   return (
     <SiteShell>
-      <p className="mx-auto max-w-3xl px-5 pt-6 text-sm text-[#C8C9C2]" data-testid="availability">
+      <p className="mx-auto max-w-3xl px-5 pt-6 text-sm text-[#292b26]" data-testid="availability">
         {NOT_AVAILABLE_TITLE} {NOT_AVAILABLE_BODY}
       </p>
       <BookingFlow
@@ -27,7 +27,7 @@ function BookInner() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="p-6 text-white">Loading…</p>}>
+    <Suspense fallback={<p className="p-6 text-[#292b26]">Loading…</p>}>
       <BookInner />
     </Suspense>
   );

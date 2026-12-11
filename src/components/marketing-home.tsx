@@ -16,11 +16,11 @@ const POINTS = [
 export function MarketingHome() {
   return (
     <main className="pb-24 md:pb-10">
-      <section className="relative overflow-hidden bg-[#1E1F1B]">
+      <section className="relative overflow-hidden bg-white">
         <div className="mx-auto grid max-w-6xl md:grid-cols-[1.1fr_0.9fr]">
           <div className="relative z-10 px-5 pb-8 pt-8 md:py-16">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Mobile automotive service</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-[1.05] text-white md:text-6xl">Repairs at your car.</h1>
+            <h1 className="mt-3 text-4xl font-semibold leading-[1.05] text-[#292b26] md:text-6xl">Repairs at your car.</h1>
             <p className="text-4xl font-semibold leading-[1.05] text-gold md:text-6xl">Wherever it is parked.</p>
             <form action="/search" className="mt-6 max-w-xl">
               <label className="sr-only" htmlFor="car-search">
@@ -36,10 +36,10 @@ export function MarketingHome() {
         </div>
       </section>
 
-      <section className="border-y border-gold/30 bg-[#292B26]" aria-label="How UNIQU3 works">
+      <section className="border-y border-gold/30 bg-[#fffaf0]" aria-label="How UNIQU3 works">
         <ul className="mx-auto grid max-w-6xl gap-4 px-5 py-5 sm:grid-cols-3">
           {POINTS.map((point) => (
-            <li key={point} className="flex items-center gap-3 text-sm font-semibold text-white">
+            <li key={point} className="flex items-center gap-3 text-sm font-semibold text-[#292b26]">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold text-gold" aria-hidden>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <path d="M5 12h14M13 6l6 6-6 6" />

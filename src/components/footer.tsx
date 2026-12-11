@@ -10,7 +10,7 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-gold/30 bg-[#1E1F1B] text-white">
+    <footer className="mt-16 border-t border-gold/40 bg-white text-[#292b26]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="text-lg font-semibold">
@@ -25,7 +25,7 @@ export function Footer() {
             {LINKS.map((link, index) => (
               <span key={link.href} className="inline-flex items-center gap-2">
                 {index > 0 ? <span className="text-gold" aria-hidden>·</span> : null}
-                <Link href={link.href} className="text-white">
+                <Link href={link.href} className="text-[#292b26]">
                   {link.label}
                 </Link>
               </span>

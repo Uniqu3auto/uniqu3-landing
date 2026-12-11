@@ -33,13 +33,13 @@ function Body() {
           <path d="M40 160 C 90 150, 120 90, 170 100 S 240 70, 270 40" fill="none" stroke="#D8AD43" strokeWidth="5" strokeLinecap="round" />
           <circle cx="270" cy="40" r="7" fill="#D8AD43" />
         </svg>
-        <p className="absolute left-3 top-3 rounded-full bg-charcoal/80 px-3 py-1 text-sm font-semibold text-white">
+        <p className="absolute left-3 top-3 rounded-full border border-gold bg-white/90 px-3 py-1 text-sm font-semibold text-[#292b26]">
           Preview route
         </p>
         <p className="absolute bottom-2 right-3 rounded bg-white/80 px-1 text-[10px] text-charcoal">© OpenStreetMap</p>
       </div>
-      <section className="mt-4 flex items-center gap-4 rounded-3xl border border-gold/30 bg-charcoal p-5 text-white">
-        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-[#1c1e19] text-gold" aria-hidden>
+      <section className="mt-4 flex items-center gap-4 rounded-3xl border border-gold/40 bg-white p-5 text-[#292b26]">
+        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-[#fffaf0] text-gold" aria-hidden>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
             <circle cx="12" cy="8" r="3" />
             <path d="M6 19c1.2-3 3.2-4.5 6-4.5S16.8 16 18 19" />

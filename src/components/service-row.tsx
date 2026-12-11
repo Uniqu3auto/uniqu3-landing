@@ -3,9 +3,9 @@ import type { HomeCard } from "@/lib/home-rows";
 
 export function ServiceRow({ id, title, cards, dark = false }: { id: string; title: string; cards: HomeCard[]; dark?: boolean }) {
   return (
-    <section className={dark ? "bg-charcoal py-8 text-white" : "py-2"} aria-labelledby={`row-${id}`}>
+    <section className="bg-white py-8 text-[#292b26]" aria-labelledby={`row-${id}`}>
       <div className="flex items-baseline justify-between gap-3 px-5">
-        <h2 id={`row-${id}`} className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+        <h2 id={`row-${id}`} className="text-3xl font-semibold tracking-tight text-[#292b26] md:text-4xl">
           {title}
         </h2>
         <Link href={`/browse/${id}`} className={`text-sm font-semibold ${dark ? "text-gold" : "text-gold"}`}>

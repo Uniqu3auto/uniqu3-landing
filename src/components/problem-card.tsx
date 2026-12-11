@@ -21,10 +21,10 @@ export function ProblemCard() {
   }, []);
 
   return (
-    <Link href="/describe" data-testid="tell-problem" className="gold-glow-live mx-5 mt-6 block rounded-3xl bg-charcoal p-5 text-white">
+    <Link href="/describe" data-testid="tell-problem" className="mx-5 mt-6 block rounded-3xl border border-gold bg-white p-5 text-[#292b26]">
       <p className="text-xs uppercase tracking-[0.18em] text-gold">Start here</p>
       <h2 className="mt-2 text-2xl font-semibold">Just tell us the problem</h2>
-      <p className="mt-3 text-sm text-[#C8C9C2]" aria-live="polite">
+      <p className="mt-3 text-sm text-[#5c584f]" aria-live="polite">
         Try: “{PHRASES[index]}”
       </p>
     </Link>

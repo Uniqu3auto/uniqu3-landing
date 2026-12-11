@@ -63,7 +63,7 @@ export function MyCar() {
   }
 
   return (
-    <section className="mx-5 mt-6 rounded-3xl border border-gold bg-[#292B26] p-5 text-white" data-testid="my-car">
+    <section className="mx-5 mt-6 rounded-3xl border border-gold bg-white p-5 text-[#292b26]" data-testid="my-car">
       <p className="text-xs uppercase tracking-[0.18em] text-gold">My car</p>
       {car ? (
         <>
@@ -89,7 +89,7 @@ export function MyCar() {
       )}
       {open ? (
         <form className="mt-4 space-y-3" onSubmit={lookup}>
-          <label className="block text-sm font-medium text-white">
+          <label className="block text-sm font-medium text-[#292b26]">
             VIN
             <input className="field mt-1" value={vin} onChange={(event) => setVin(event.target.value)} autoComplete="off" required />
           </label>

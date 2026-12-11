@@ -34,27 +34,27 @@ function reviews(): Review[] {
 export function Reviews() {
   const items = reviews();
   return (
-    <section id="reviews" className="bg-charcoal px-5 py-16 text-white" aria-labelledby="reviews-heading">
+    <section id="reviews" className="bg-[#fffaf0] px-5 py-16 text-[#292b26]" aria-labelledby="reviews-heading">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="reviews-heading" className="text-4xl font-semibold tracking-tight">
             Mechanic Reviews
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#C8C9C2]">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5c584f]">
             Published customer reviews, kept word for word. UNIQU3&apos;s own reviews are not live yet.
           </p>
         </div>
-        <p className="gold-glow inline-flex w-fit rounded-full bg-[#1c1e19] px-4 py-2 text-sm" data-testid="jobs-completed">
+        <p className="inline-flex w-fit rounded-full border border-gold bg-white px-4 py-2 text-sm" data-testid="jobs-completed">
           <span className="text-gold">1,200+</span>
           <span className="ml-2">jobs completed</span>
         </p>
       </div>
       <div className="mx-auto mt-8 grid max-w-6xl gap-4 lg:grid-cols-2">
         {items.map((review, index) => (
-          <article key={`${review.name}-${review.date}-${index}`} className="rounded-3xl border border-gold/30 bg-[#1c1e19] p-5" data-testid="review-card">
+          <article key={`${review.name}-${review.date}-${index}`} className="rounded-3xl border border-gold/40 bg-white p-5" data-testid="review-card">
             <p className="text-gold" aria-label="5 stars">★★★★★</p>
             <h3 className="mt-2 text-lg font-semibold">{review.name}</h3>
-            <p className="mt-1 text-sm text-[#C8C9C2]">
+            <p className="mt-1 text-sm text-[#5c584f]">
               {review.date}
               {review.service ? (
                 <>
@@ -63,10 +63,10 @@ export function Reviews() {
                 </>
               ) : null}
             </p>
-            <p className="mt-4 whitespace-pre-wrap leading-relaxed text-white">{review.text}</p>
+            <p className="mt-4 whitespace-pre-wrap leading-relaxed text-[#292b26]">{review.text}</p>
             {review.proReply ? (
               <p className="mt-4 border-t border-white/10 pt-4 text-sm text-[#C8C9C2]">
-                <span className="font-semibold text-white">Reply. </span>
+                <span className="font-semibold text-[#292b26]">Reply. </span>
                 {review.proReply}
               </p>
             ) : null}

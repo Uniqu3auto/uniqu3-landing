@@ -12,6 +12,23 @@ Do not do this until the owner says to. Nothing in this branch changes DNS, the 
 - The public Supabase project is `mfulqwlmodtgbbddbjzv` (`https://mfulqwlmodtgbbddbjzv.supabase.co`). The anon key is in `.env.production` and `src/lib/public-config.ts`. It is not a service-role key.
 - If GitHub secrets `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are set, the workflow uses them instead. If they still hold the old project `ppivpejdagvzjodfrtki`, update or delete them before the next production build.
 
+## Review link (checked, not deployed)
+
+`gh api repos/Uniqu3auto/uniqu3-landing/pages` shows Pages is already on for this repo:
+
+- `cname`: `www.uniqu3auto.com`
+- `html_url`: `http://www.uniqu3auto.com/`
+- `build_type`: `workflow`
+- certificate approved for `www.uniqu3auto.com`
+
+A GitHub Pages deploy, including one from `mvp-rebuild-2026-12-11`, publishes to that same Pages site. It can change what www serves. No review deploy was made, no CNAME file was added, and no Pages setting was changed.
+
+Safer ways to get a link before touching www:
+
+- Cloudflare Pages on a `*.pages.dev` hostname. That needs an API token from the owner. Nothing was created.
+- A new GitHub repo that has Pages with no custom domain, then open `https://<user>.github.io/<repo>/`.
+- `npm run build && npx serve out` on the owner’s computer.
+
 ## Preview on a computer without replacing the live site
 
 ```bash

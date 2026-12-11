@@ -11,9 +11,9 @@ export function Header({ email, signedIn = Boolean(email) }: { email: string | n
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gold/30 bg-[#1E1F1B]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-gold/40 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-white">
+        <Link href="/" className="text-lg font-semibold tracking-tight text-[#292b26]">
           UNIQU<span className="text-gold">3</span>
         </Link>
         <nav className="flex items-center gap-2 sm:gap-4">
@@ -25,7 +25,7 @@ export function Header({ email, signedIn = Boolean(email) }: { email: string | n
               </button>
             </>
           ) : (
-            <Link href="/login" className="text-sm text-white">
+            <Link href="/login" className="text-sm text-[#292b26]">
               Sign in
             </Link>
           )}

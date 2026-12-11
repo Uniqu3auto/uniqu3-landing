@@ -713,6 +713,32 @@
   }
 }
 
+.customer-site .field,
+.customer-site .textarea,
+.customer-site .select,
+.customer-site .choice {
+  background: #fff;
+  color: #292b26;
+  border-color: #e4d2a8;
+  color-scheme: light;
+}
+
+.customer-site .glass {
+  background: #fff;
+  color: #292b26;
+  border: 1px solid rgba(216, 173, 67, 0.45);
+  box-shadow: none;
+}
+
+.customer-site .text-ash,
+.customer-site .text-mist {
+  color: #5c584f;
+}
+
+.customer-site .error-text {
+  color: #8c2f2f;
+}
+
 nextjs-portal {
   display: none !important;
 }

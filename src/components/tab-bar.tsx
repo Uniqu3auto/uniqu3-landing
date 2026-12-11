@@ -58,7 +58,7 @@ export function TabBar() {
     return null;
   }
   return (
-    <nav className="tab-bar fixed inset-x-4 bottom-3 z-40 flex justify-around rounded-full px-2 py-2 md:hidden" aria-label="Main">
+    <nav className="fixed inset-x-4 bottom-3 z-40 flex justify-around rounded-full border border-gold/50 bg-white px-2 py-2 shadow-md md:hidden" aria-label="Main">
       {TABS.map((tab) => {
         const active = tab.href === "/" ? path === "/" : path.startsWith(tab.href);
         return (

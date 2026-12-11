@@ -28,8 +28,8 @@ function SearchInner() {
           {!query.trim() ? <p className="text-sm text-ash">Type a car repair, such as brakes, tint, or oil.</p> : null}
           {query.trim() && results.length === 0 ? <p className="text-sm text-ash">No service uses those words. Try a shorter word, like brake or battery.</p> : null}
           {results.map((service) => (
-            <Link key={service.id} href={`/book?fresh=1&service=${service.id}`} className="block rounded-2xl border border-gold/40 bg-[#292B26] p-4">
-              <p className="font-semibold text-white">{service.name}</p>
+            <Link key={service.id} href={`/book?fresh=1&service=${service.id}`} className="block rounded-2xl border border-gold/40 bg-white p-4">
+              <p className="font-semibold text-[#292b26]">{service.name}</p>
               <p className="mt-1 text-sm text-ash">{service.categoryName}</p>
             </Link>
           ))}
@@ -41,7 +41,7 @@ function SearchInner() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="p-6 text-white">Loading…</p>}>
+    <Suspense fallback={<p className="p-6 text-[#292b26]">Loading…</p>}>
       <SearchInner />
     </Suspense>
   );

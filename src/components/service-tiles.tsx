@@ -62,7 +62,7 @@ export function ServiceTiles() {
           <Link
             key={tile.title}
             href={tile.href}
-            className="flex min-h-32 flex-col justify-between rounded-3xl border border-gold bg-[#1E1F1B] p-4 text-white"
+            className="flex min-h-32 flex-col justify-between rounded-3xl border border-gold bg-white p-4 text-[#292b26]"
           >
             <Icon name={tile.icon} />
             <span className="text-lg font-semibold">{tile.title}</span>

@@ -22,6 +22,7 @@ function person(role: string) {
 
 async function shot(page: Page, name: string) {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: `${artifacts}/${name}-viewport.png` });
   await page.screenshot({ path: `${artifacts}/${name}.png`, fullPage: true });
 }
 
