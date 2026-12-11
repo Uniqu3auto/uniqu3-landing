@@ -103,26 +103,46 @@ function setCombo(combo: HTMLSelectElement, value: string) {
   combo.dispatchEvent(new Event("change"));
 }
 
+let widgetFailed = false;
+let flipCount = 0;
+let lastFlipAt = 0;
+let onWidgetFailed: (() => void) | null = null;
+
+function markWidgetFailed() {
+  if (widgetFailed) return;
+  widgetFailed = true;
+  if (sweepTimer !== null) {
+    window.clearTimeout(sweepTimer);
+    sweepTimer = null;
+  }
+  onWidgetFailed?.();
+}
+
+/** If Google's widget has not appeared ~5 s after it was requested, give up quietly. */
+function watchWidget(startedAt = Date.now()) {
+  if (widgetFailed) return;
+  if (document.querySelector(".goog-te-combo")) return;
+  if (Date.now() - startedAt >= 5000) {
+    markWidgetFailed();
+    return;
+  }
+  window.setTimeout(() => watchWidget(startedAt), 250);
+}
+
 /**
  * Google Translate only translates content near the screen, and it can skip
  * placeholder / aria-label / alt / title attributes and text added after its
- * first pass. This finishes the job:
+ * first pass. This finishes the job without ever hiding the page:
  *  - Attributes are copied into hidden text that Google translates, then
  *    copied back.
- *  - If untranslated text is off screen, the page is shrunk for a moment so
- *    everything counts as on screen.
  *  - If text is still untranslated, switching to another language and back
- *    makes Google translate the whole page again.
- * The page is hidden (opacity 0) only while it is shrunk or showing the other
- * language, and each wait ends as soon as the translation is done.
+ *    makes Google translate the whole page again, including off-screen and
+ *    newly added text. The page stays visible the whole time.
  */
 async function translateEverything() {
-  if (currentLang === "en" || sweeping) return;
+  if (currentLang === "en" || sweeping || widgetFailed) return;
   const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
-  if (!combo) {
-    scheduleTranslateAll(1000);
-    return;
-  }
+  if (!combo) return;
   const pending = pendingTextNodes();
   const attrs = pendingAttributes();
   if (pending.length === 0 && attrs.length === 0) {
@@ -131,13 +151,6 @@ async function translateEverything() {
   }
   sweeping = true;
   const holders: { el: Element; attr: string; span: HTMLSpanElement }[] = [];
-  const styles: HTMLStyleElement[] = [];
-  const addStyle = (css: string) => {
-    const style = document.createElement("style");
-    style.textContent = css;
-    document.head.appendChild(style);
-    styles.push(style);
-  };
   const done = () => pendingTextNodes().length === 0 && holders.every((h) => !!h.span.querySelector("font"));
   try {
     for (const el of attrs) {
@@ -155,32 +168,23 @@ async function translateEverything() {
     }
     // Give Google's normal pass a moment before stepping in.
     await waitFor(done, 1500, 400);
-    if (!done()) {
-      const vh = window.innerHeight;
-      const offscreen = pendingTextNodes().some((n) => {
-        const r = document.createRange();
-        r.selectNodeContents(n);
-        const rect = r.getBoundingClientRect();
-        return rect.height > 0 && (rect.bottom < 0 || rect.top > vh);
-      });
-      if (offscreen || holders.some((h) => !h.span.querySelector("font"))) {
-        addStyle("body{opacity:0 !important}");
-        addStyle("body{zoom:0.02 !important}");
-        await waitFor(done, 2500, 500);
-        // Remove the shrink but keep the page hidden until any language flip is over.
-        styles.pop()?.remove();
-      }
-    }
-    if (!done() && currentLang !== "en") {
-      addStyle("body{opacity:0 !important}");
+    // Only re-translate the page when visible text is still untranslated.
+    // Attributes alone (for example an image with an empty alt) are not worth
+    // flashing the page through another language.
+    // Flip at most twice per page, and never twice within 15 s, so a page
+    // whose text Google leaves alone cannot keep switching languages.
+    const flipAllowed = flipCount < 2 && Date.now() - lastFlipAt > 15000;
+    if (pendingTextNodes().length > 0 && currentLang !== "en" && flipAllowed) {
+      flipCount++;
+      lastFlipAt = Date.now();
       const other = currentLang === "fr" ? "es" : "fr";
       setCombo(combo, other);
       await sleep(700);
-      setCombo(combo, currentLang);
+      if (currentLang !== "en") setCombo(combo, currentLang);
       await waitFor(done, 4000, 600);
     }
     // Never leave the page in the helper language.
-    if (combo.value !== currentLang && currentLang !== "en") setCombo(combo, currentLang);
+    if (currentLang !== "en" && combo.value !== currentLang) setCombo(combo, currentLang);
     await sleep(150);
     for (const h of holders) {
       const translated = h.span.textContent?.trim();
@@ -188,7 +192,6 @@ async function translateEverything() {
       h.span.remove();
     }
   } finally {
-    for (const s of styles) s.remove();
     sweeping = false;
     keepTitle();
   }
@@ -229,7 +232,7 @@ function keepTitle() {
 }
 
 function scheduleTranslateAll(delay = 800) {
-  if (currentLang === "en") return;
+  if (currentLang === "en" || widgetFailed) return;
   if (sweepTimer !== null) window.clearTimeout(sweepTimer);
   sweepTimer = window.setTimeout(() => {
     sweepTimer = null;
@@ -250,7 +253,14 @@ function loadGoogleTranslate() {
   const script = document.createElement("script");
   script.src = "https://translate.google.com/translate_a/element.js?cb=uniqu3TranslateInit";
   script.async = true;
+  script.onerror = () => {
+    // Allow a later tap on a language to try loading the widget again.
+    scriptRequested = false;
+    script.remove();
+    markWidgetFailed();
+  };
   document.body.appendChild(script);
+  watchWidget();
 }
 
 /** Picks a language in Google's hidden combo box, retrying until it exists. */
@@ -306,9 +316,15 @@ export function TranslateButton() {
     const current = savedLang();
     setLang(current);
     if (current !== "en") {
+      // If Google's widget fails or never shows up, keep the page in English
+      // and show EN on the button. The saved choice is kept for later visits.
+      onWidgetFailed = () => setLang("en");
       loadGoogleTranslate();
       applyLanguage(current);
     }
+    return () => {
+      onWidgetFailed = null;
+    };
   }, []);
 
   // Client-side page changes bring in new English text; translate it again.
@@ -349,8 +365,11 @@ export function TranslateButton() {
       return;
     }
     setLang(code);
+    widgetFailed = false;
+    onWidgetFailed = () => setLang("en");
     loadGoogleTranslate();
     applyLanguage(code);
+    if (scriptRequested && !document.querySelector(".goog-te-combo")) watchWidget();
   }
 
   const onSplash = pathname === "/" || pathname === "/login" || pathname === "/login/";
