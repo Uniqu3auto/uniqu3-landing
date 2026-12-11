@@ -4,12 +4,25 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { roleLabel, type AccountRole } from "@/lib/account-role";
+import { isAccountRole, roleLabel, type AccountRole } from "@/lib/account-role";
 import { COMING_SOON_SIGN_IN } from "@/lib/copy";
 import { startGoogleSignIn } from "@/lib/google-signin";
 import { getSupabase } from "@/lib/supabase";
 
 type Mode = "signin" | "signup";
+
+/**
+ * The side a sign-up belongs to is the side of the page it is submitted from.
+ * /login/customer/... is always "customer" and /login/mechanic/... is always
+ * "mechanic", whatever the component prop, saved state, or the Google
+ * remembered-role value in localStorage says. Falls back to the prop only on a
+ * path that names neither side.
+ */
+export function signupRoleForPath(pathname: string, fallback: AccountRole): AccountRole {
+  const side = /^\/login\/(customer|mechanic)(\/|$)/.exec(pathname)?.[1];
+  return isAccountRole(side) ? side : fallback;
+}
+
 
 export function RoleAuth({
   role,
@@ -41,7 +54,7 @@ export function RoleAuth({
     setError("");
     setNote("");
     setPending(true);
-    const message = await startGoogleSignIn(role);
+    const message = await startGoogleSignIn(signupRoleForPath(window.location.pathname, role));
     if (message) {
       setPending(false);
       setError(message);
@@ -70,12 +83,13 @@ export function RoleAuth({
         setError("Enter a phone number with at least 10 digits.");
         return;
       }
+      const signupRole = signupRoleForPath(window.location.pathname, role);
       const { data, error: signError } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(),
         password,
         options: {
-          data: { role, full_name: fullName, phone: phone.trim() },
-          emailRedirectTo: `${window.location.origin}/login/${role}/`,
+          data: { role: signupRole, full_name: fullName, phone: phone.trim() },
+          emailRedirectTo: `${window.location.origin}/login/${signupRole}/`,
         },
       });
       setPending(false);
@@ -89,7 +103,7 @@ export function RoleAuth({
         setError("Check your email to confirm the account, then sign in.");
         return;
       }
-      router.push(`/login/${role}/zip`);
+      router.push(`/login/${signupRole}/zip`);
       return;
     }
 
