@@ -942,3 +942,8 @@ body:has(nav[aria-label] .tab-bar) .translate-widget {
 .translate-on-splash .translate-menu {
   margin-bottom: 30px;
 }
+
+.country-field select {
+  width: 100%;
+  font-size: 14px;
+}

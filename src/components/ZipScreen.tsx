@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { AuthCard, CardHeader } from "@/components/AuthCard";
+import { ComingSoonCountry, CountrySelect } from "@/components/CountrySelect";
+import { countryName, guessCountry } from "@/lib/countries";
 import { useAuth } from "@/lib/auth";
 import { MARKETING_CONSENT, NOT_AVAILABLE_BODY, NOT_AVAILABLE_TITLE } from "@/lib/copy";
 import { MECHANIC_SERVICES } from "@/lib/services";
 import { getSupabase } from "@/lib/supabase";
 import type { Role, ZipStatus } from "@/lib/types";
 import { stateFromZip } from "@/lib/zip-state";
+import { formatZipPlace, INVALID_ZIP_MESSAGE, lookupZip, type ZipPlace } from "@/lib/zip-lookup";
 
 export function ZipScreen({ role }: { role: Role }) {
   const router = useRouter();
@@ -19,7 +22,14 @@ export function ZipScreen({ role }: { role: Role }) {
   const [services, setServices] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<{ status: ZipStatus; zip: string } | null>(null);
+  const [result, setResult] = useState<{ status: ZipStatus; place: ZipPlace } | null>(null);
+  const [country, setCountry] = useState("US");
+  const [postal, setPostal] = useState("");
+  const [countryDone, setCountryDone] = useState<string | null>(null);
+
+  useEffect(() => {
+    setCountry(guessCountry());
+  }, []);
 
   useEffect(() => {
     if (status !== "ready") return;
@@ -55,6 +65,44 @@ export function ZipScreen({ role }: { role: Role }) {
     );
   }
 
+  async function onCountrySubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const code = postal.trim();
+    if (!code) {
+      setError("Please enter your postal code.");
+      return;
+    }
+    const supabase = getSupabase();
+    if (!supabase) {
+      setError("Account service isn't configured for this build.");
+      return;
+    }
+    setPending(true);
+    setError(null);
+    // Saved once supabase/migrations/*_international_interest.sql has been run.
+    const { error: saveError } = await supabase.rpc("save_international_interest", {
+      p_country_code: country,
+      p_country_name: countryName(country),
+      p_postal_code: code.slice(0, 20),
+      p_role: role,
+    });
+    setPending(false);
+    if (saveError && saveError.code !== "PGRST202") {
+      setError(saveError.message);
+      return;
+    }
+    setCountryDone(countryName(country));
+  }
+
+  if (countryDone) {
+    return (
+      <AuthCard role={role}>
+        <ComingSoonCountry country={countryDone} />
+        <a className="btn-gold" href={`/${role}`}>Continue</a>
+      </AuthCard>
+    );
+  }
+
   if (result) {
     const title = result.status === "live"
       ? "Service is available in your area."
@@ -70,7 +118,7 @@ export function ZipScreen({ role }: { role: Role }) {
       <AuthCard role={role}>
         <section className="result" data-testid="zip-result">
           <h1>{title}</h1>
-          <p className="zip-line">ZIP {result.zip}</p>
+          <p className="zip-line" data-testid="zip-place">{formatZipPlace(result.place)}</p>
           <p>{body}</p>
           <a className="btn-gold" href={`/${role}`}>Continue</a>
         </section>
@@ -104,6 +152,12 @@ export function ZipScreen({ role }: { role: Role }) {
     }
     setPending(true);
     setError(null);
+    const place = await lookupZip(zip);
+    if (!place) {
+      setPending(false);
+      setError(INVALID_ZIP_MESSAGE);
+      return;
+    }
     const { data, error: saveError } = await supabase.rpc("save_location", {
       p_zip: zip,
       p_street: street,
@@ -120,7 +174,7 @@ export function ZipScreen({ role }: { role: Role }) {
       return;
     }
     const next = data === "live" || data === "expanding" || data === "not_available" ? data : "not_available";
-    setResult({ status: next, zip });
+    setResult({ status: next, place });
   }
 
   return (
@@ -139,6 +193,31 @@ export function ZipScreen({ role }: { role: Role }) {
       <p className="role-label">{role}</p>
       <h1>Your ZIP code</h1>
       {!configured ? <p className="form-error">Account service isn&apos;t configured for this build.</p> : null}
+      <CountrySelect
+        value={country}
+        onChange={(code) => {
+          setCountry(code);
+          setError(null);
+        }}
+      />
+      {country !== "US" ? (
+        <form onSubmit={onCountrySubmit} noValidate>
+          <label className="field">
+            <span>Postal code</span>
+            <input
+              name="postal"
+              autoComplete="postal-code"
+              maxLength={20}
+              value={postal}
+              onChange={(event) => setPostal(event.target.value)}
+            />
+          </label>
+          {error ? <p className="form-error" role="alert">{error}</p> : null}
+          <button className="btn-gold" type="submit" disabled={pending}>
+            {pending ? "Saving…" : "Continue"}
+          </button>
+        </form>
+      ) : (
       <form onSubmit={onSubmit}>
         <label className="field">
           <span>ZIP code</span>
@@ -215,6 +294,7 @@ export function ZipScreen({ role }: { role: Role }) {
           {pending ? "Saving…" : "Continue"}
         </button>
       </form>
+      )}
     </AuthCard>
   );
 }

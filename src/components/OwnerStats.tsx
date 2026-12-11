@@ -20,6 +20,7 @@ type Lead = {
   created_at: string;
   marketing_opt_in: boolean;
 };
+type IntlRow = { country_code: string; country: string; count: number; signed_in: number };
 type Stats = {
   periods: { today: Period; last_7_days: Period; last_30_days: Period; all_time: Period };
   signups_by_role: { role: string; count: number }[];
@@ -51,6 +52,8 @@ export function OwnerStats() {
   const { status, session, profile } = useAuth();
   const [stats, setStats] = useState<Stats | null>(null);
   const [leads, setLeads] = useState<Lead[] | null>(null);
+  const [intl, setIntl] = useState<IntlRow[] | null>(null);
+  const [intlReady, setIntlReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -79,6 +82,9 @@ export function OwnerStats() {
       }
       setStats(data as Stats);
       setLeads((leadData as Lead[]) ?? []);
+      const { data: intlData, error: intlError } = await supabase.rpc("owner_international_interest");
+      setIntlReady(!intlError);
+      setIntl(intlError ? [] : ((intlData as IntlRow[]) ?? []));
     })();
   }, [status, session, profile, router]);
 
@@ -99,6 +105,12 @@ export function OwnerStats() {
         lead.marketing_opt_in ? "yes" : "no",
       ].map(csvCell).join(",")),
     ];
+    if (intl && intl.length > 0) {
+      lines.push("", ["international country", "country code", "entries", "signed-in entries"].join(","));
+      for (const row of intl) {
+        lines.push([row.country, row.country_code, row.count, row.signed_in].map(csvCell).join(","));
+      }
+    }
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -197,6 +209,25 @@ export function OwnerStats() {
                 </tbody>
               </table>
             </div>
+          </section>
+          <section>
+            <h2>Interest from other countries</h2>
+            {!intlReady ? (
+              <p className="lede">Not set up yet.</p>
+            ) : intl && intl.length > 0 ? (
+              <div className="stat-scroll">
+                <table data-testid="intl-table">
+                  <thead><tr><th>Country</th><th>Entries</th><th>Signed in</th></tr></thead>
+                  <tbody>
+                    {intl.map((row) => (
+                      <tr key={row.country_code}><td>{row.country}</td><td>{row.count}</td><td>{row.signed_in}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="lede">0</p>
+            )}
           </section>
           <section>
             <h2>Leads by ZIP</h2>
