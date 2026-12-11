@@ -42,6 +42,8 @@ jobs:
       - name: Build static website
         run: npm run build
         env:
+          # Secrets override .env.production when they are set.
+          # A blank secret falls through to the public project in src/lib/public-config.ts.
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
 
