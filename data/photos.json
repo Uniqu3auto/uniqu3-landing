@@ -8,11 +8,8 @@
     "exhaust-emissions": "job_18.jpg",
     "engine-mechanical": "job_15.jpg",
     "transmission-drivetrain": "job_27.jpg",
-    "advanced-diagnostics": "job_02.jpg",
     "pre-purchase-inspections": "job_09.jpg",
-    "electrical-starting-charging": "job_16.jpg",
     "tires-wheels-bearings": "job_08.jpg",
-    "fuel-ignition": "job_05.jpg",
     "preventive-maintenance": "job_19.jpg",
     "other-services": "job_14.jpg"
   },
@@ -22,20 +19,8 @@
       "alt": "Open engine bay of a Volkswagen, with a wiring harness held in front of the grille."
     },
     {
-      "src": "/assets/jobs/job_02.jpg",
-      "alt": "A multimeter connected to a car battery."
-    },
-    {
-      "src": "/assets/jobs/job_03.jpg",
-      "alt": "A box of iridium spark plugs."
-    },
-    {
       "src": "/assets/jobs/job_04.jpg",
       "alt": "An engine bay with the ignition coils removed."
-    },
-    {
-      "src": "/assets/jobs/job_05.jpg",
-      "alt": "Two spark plugs, one worn and one new."
     },
     {
       "src": "/assets/jobs/job_06.jpg",
@@ -76,10 +61,6 @@
     {
       "src": "/assets/jobs/job_15.jpg",
       "alt": "A Honda engine bay with the battery and alternator."
-    },
-    {
-      "src": "/assets/jobs/job_16.jpg",
-      "alt": "Two alternators, one new in a box and one removed."
     },
     {
       "src": "/assets/jobs/job_17.jpg",
@@ -128,14 +109,6 @@
     {
       "src": "/assets/jobs/job_28.jpg",
       "alt": "A Cadillac engine bay with the hood open."
-    },
-    {
-      "src": "/assets/jobs/job_29.jpg",
-      "alt": "Brake and suspension work with the wheel removed in a driveway."
-    },
-    {
-      "src": "/assets/jobs/job_30.jpg",
-      "alt": "A brake rotor and suspension with the wheel off."
     }
   ]
 }
