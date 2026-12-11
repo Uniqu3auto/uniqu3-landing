@@ -4,7 +4,6 @@ These pictures are used on the UNIQU3 home page. They are free to use, with cred
 
 | File | What it shows | Source | Author | License |
 | --- | --- | --- | --- | --- |
-| engine-red.jpg | Red car with the hood open | https://commons.wikimedia.org/wiki/File:17th_Annual_Wedgwood_Car_Show_13_-_1934_Ford_5-window_coupe_-_engine.jpg | See the source page | CC BY-SA 4.0 |
 | brake-job.jpg | Brake disc with the wheel off | https://commons.wikimedia.org/wiki/File:Disc_brake_car.jpg | Irvin calicut | CC BY-SA 3.0 |
 | exhaust.jpg | Exhaust and muffler | https://commons.wikimedia.org/wiki/File:Exhaust_pipe_muffler.JPG | See the source page | CC BY 2.5 |
 | engine-bay.jpg | Open engine bay | https://commons.wikimedia.org/wiki/File:Motorraum_(54349708131).jpg | Thomas Vogt | CC BY 2.0 |

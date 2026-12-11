@@ -30,7 +30,18 @@ export function MarketingHome() {
             </form>
           </div>
           <div className="relative min-h-72 md:min-h-full">
-            <img src={HERO.src} alt={HERO.alt} className="h-full min-h-72 w-full object-cover" />
+            <picture className="absolute inset-0 block">
+              <source type="image/webp" srcSet={HERO.webpSrcSet} sizes={HERO.sizes} />
+              <img
+                src={HERO.src}
+                srcSet={HERO.srcSet}
+                sizes={HERO.sizes}
+                width={HERO.width}
+                height={HERO.height}
+                alt={HERO.alt}
+                className="h-full min-h-72 w-full object-cover object-center"
+              />
+            </picture>
             <div className="gold-slash absolute inset-y-0 left-0 w-10 origin-center md:w-14" aria-hidden />
           </div>
         </div>

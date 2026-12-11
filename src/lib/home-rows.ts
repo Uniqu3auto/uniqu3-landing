@@ -20,8 +20,14 @@ function photo(file: string, title: string, href: string, alt: string): HomeCard
 }
 
 export const HERO = {
-  src: "/images/stock/unique/engine-red.jpg",
-  alt: "A red car with the hood open over the engine",
+  src: "/images/hero/volvo-v8-768.jpg",
+  srcSet: "/images/hero/volvo-v8-480.jpg 480w, /images/hero/volvo-v8-768.jpg 768w, /images/hero/volvo-v8-1140.jpg 1140w",
+  webpSrcSet:
+    "/images/hero/volvo-v8-480.webp 480w, /images/hero/volvo-v8-768.webp 768w, /images/hero/volvo-v8-1140.webp 1140w",
+  sizes: "(min-width: 768px) 520px, 100vw",
+  width: 1140,
+  height: 870,
+  alt: "A Volvo V8 engine with the intake manifold on top",
 };
 
 export type HomeRow = { id: string; title: string; cards: HomeCard[] };
