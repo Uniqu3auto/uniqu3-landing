@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import Script from "next/script";
 
-import { TranslateButton } from "@/components/TranslateButton";
 import { VisitLogger } from "@/components/VisitLogger";
 import { AuthProvider } from "@/lib/auth";
 
@@ -28,10 +27,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={outfit.variable}>
       <body className={`${outfit.className} antialiased`}>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{localStorage.removeItem('uniqu3.lang')}catch(e){}try{var h=location.hostname;var x='googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';document.cookie=x;document.cookie=x+'; domain=.'+h;var p=h.split('.');if(p.length>2){document.cookie=x+'; domain=.'+p.slice(-2).join('.')}}catch(e){}})();",
+          }}
+        />
         <AuthProvider>
           <VisitLogger />
           {children}
-          <TranslateButton />
         </AuthProvider>
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
