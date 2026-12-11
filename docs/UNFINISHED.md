@@ -13,7 +13,10 @@ These are not done. The sign-in buttons for the first four are on the approved s
 - Updating GitHub Actions secrets if they still point at the old project `ppivpejdagvzjodfrtki`. A non-empty `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` secret overrides the public project at build time.
 - Deployment to www.uniqu3auto.com. The live site is still 0xreyes’s GitHub Pages. Do not change DNS until that plan is followed.
 - Mechanic dashboard
-- Booking steps, search, suggestions, mechanic reviews, and arrival preview from the other UNIQU3 app (the export was not available for this build)
+- Saving a booking, photo upload to a server, and VIN decode. The nine booking steps can be viewed. Submit stays closed until a ZIP is live, and even a live ZIP does not store a job yet.
+- Live arrival tracking. `/preview/on-the-way` is a labeled preview, not a person or a location.
+- Mechanic dashboard beyond the “not built yet” home.
+- UNIQU3’s own reviews. The home page shows published customer reviews word for word, plus the allowed “1,200+ jobs completed” line. It does not show a star average or a review count.
 - A real booking flow, assignment, and payments
 - City auto-fill. State fills from the ZIP prefix. City is typed.
 - An Instagram tracked-history number. The seed leaves a comment only. Do not invent one.

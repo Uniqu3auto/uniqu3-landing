@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Splash } from "@/components/Splash";
+
+import { SplashScreen } from "@/components/splash-screen";
 
 export const metadata: Metadata = { title: "UNIQU3 — Mobile Mechanics" };
 
 export default function Page() {
-  return <Splash />;
+  return <SplashScreen />;
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { CreateAccount } from "@/components/CreateAccount";
+
+import { RoleAuth } from "@/components/role-auth";
 
 export const metadata: Metadata = { title: "Create mechanic account — UNIQU3" };
 
 export default function Page() {
-  return <CreateAccount role="mechanic" />;
+  return <RoleAuth role="mechanic" initialMode="signup" />;
 }

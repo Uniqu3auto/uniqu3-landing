@@ -1,0 +1,272 @@
+[
+  {
+    "id": "braking-steering-suspension",
+    "name": "Braking, Steering & Suspension",
+    "services": [
+      "Brake inspection and diagnostics",
+      "Brake pads and rotor replacement",
+      "Calipers, hoses and brake lines",
+      "ABS diagnostics and repairs",
+      "Master cylinder and brake booster",
+      "Parking brake repairs",
+      "Steering rack and pinion",
+      "Tie rods and ball joints",
+      "Control arms and bushings",
+      "Shocks and struts",
+      "Wheel bearings and hubs",
+      "Sway bar links and bushings",
+      "Power steering system",
+      "Suspension noise and vibration diagnosis"
+    ]
+  },
+  {
+    "id": "exhaust-emissions",
+    "name": "Exhaust & Emissions System",
+    "services": [
+      "Exhaust leak diagnosis and repair",
+      "Muffler and resonator replacement",
+      "Exhaust pipe repair and replacement",
+      "Catalytic converter diagnostics and replacement",
+      "Oxygen sensor replacement",
+      "EGR diagnostics and repairs",
+      "EVAP diagnostics and repairs",
+      "DPF and SCR diagnostics",
+      "DEF system diagnostics and repairs",
+      "Exhaust manifold and gasket replacement"
+    ]
+  },
+  {
+    "id": "engine-mechanical",
+    "name": "Engine & Mechanical Systems",
+    "services": [
+      "Engine diagnostics and troubleshooting",
+      "Check engine light diagnosis",
+      "Misfire and rough idle diagnosis",
+      "Timing chain and timing belt repairs",
+      "Valve cover and gasket replacement",
+      "Oil pump and oil pressure diagnosis",
+      "Water pump replacement",
+      "Thermostat replacement",
+      "Intake manifold repairs",
+      "Cylinder head and head gasket repairs",
+      "Compression and leak-down testing",
+      "Engine mount replacement",
+      "Engine replacement",
+      "Oil changes and maintenance",
+      "Cooling fan and cooling system repairs"
+    ]
+  },
+  {
+    "id": "transmission-drivetrain",
+    "name": "Transmission & Drivetrain",
+    "services": [
+      "Transmission diagnostics",
+      "Transmission fluid and filter service",
+      "Transmission leak diagnosis and repair",
+      "Transmission mounts",
+      "Transmission replacement",
+      "Clutch and flywheel replacement",
+      "Torque converter diagnostics",
+      "CV axle replacement",
+      "Driveshaft and U-joint repairs",
+      "Differential service and repairs",
+      "Transfer case service and repairs",
+      "AWD and 4WD diagnostics",
+      "Drivetrain vibration diagnosis"
+    ]
+  },
+  {
+    "id": "fluid-leaks",
+    "name": "Fluid Leaks & Fluid Systems",
+    "services": [
+      "Engine oil leaks",
+      "Coolant leaks",
+      "Transmission fluid leaks",
+      "Power steering fluid leaks",
+      "Brake fluid leaks",
+      "Differential fluid leaks",
+      "Fuel leaks",
+      "AC refrigerant leaks",
+      "Leak detection and pressure testing",
+      "Hose, line and seal replacement",
+      "Fluid flushes and replacements"
+    ]
+  },
+  {
+    "id": "advanced-diagnostics",
+    "name": "Advanced & Specialized Diagnostics",
+    "services": [
+      "Full-system computer diagnostics",
+      "Module scanning and communication faults",
+      "Live data analysis",
+      "Electrical circuit testing",
+      "Parasitic battery drain testing",
+      "CAN bus communication diagnostics",
+      "Oscilloscope and waveform diagnostics",
+      "Fuel pressure and delivery testing",
+      "Compression and leak-down testing",
+      "Smoke testing",
+      "Cooling system pressure testing",
+      "Advanced drivability diagnostics",
+      "Intermittent fault diagnosis",
+      "ADAS and sensor diagnostics",
+      "Programming, coding and module configuration"
+    ]
+  },
+  {
+    "id": "pre-purchase-inspections",
+    "name": "Pre-Purchase & Vehicle Inspections",
+    "services": [
+      "Pre-purchase vehicle inspection",
+      "Used vehicle condition assessment",
+      "Engine and transmission inspection",
+      "Brake and suspension inspection",
+      "Electrical system inspection",
+      "Battery and charging system testing",
+      "Fluid condition and leak inspection",
+      "OBD-II scan and fault report",
+      "Road test and drivability evaluation",
+      "Diagnostic findings and photo documentation"
+    ]
+  },
+  {
+    "id": "electrical-starting-charging",
+    "name": "Electrical, Starting & Charging Systems",
+    "services": [
+      "Battery testing and replacement",
+      "Alternator diagnostics and replacement",
+      "Starter diagnostics and replacement",
+      "Charging system repairs",
+      "Wiring and harness repairs",
+      "Fuse and relay diagnostics",
+      "Ground circuit repairs",
+      "Power window and lock repairs",
+      "Lighting and headlight repairs",
+      "Instrument cluster diagnostics",
+      "Sensor and actuator replacement",
+      "ECU, BCM and module diagnostics",
+      "Ignition system repairs",
+      "Key and immobilizer diagnostics"
+    ]
+  },
+  {
+    "id": "tires-wheels-bearings",
+    "name": "Tires, Wheels & Wheel Bearings",
+    "services": [
+      "Tire inspection",
+      "Tire replacement",
+      "Flat tire repair",
+      "Tire rotation",
+      "Wheel balancing",
+      "TPMS diagnostics and sensor replacement",
+      "Wheel bearing replacement",
+      "Lug studs and lug nuts",
+      "Wheel and tire vibration diagnosis",
+      "Tire pressure and leak diagnosis",
+      "Spare tire installation"
+    ]
+  },
+  {
+    "id": "hvac-climate",
+    "name": "HVAC & Climate Control",
+    "services": [
+      "AC diagnostics and repair",
+      "AC compressor replacement",
+      "Condenser and evaporator repairs",
+      "Refrigerant leak detection",
+      "Refrigerant evacuation and recharge",
+      "Heater system diagnostics",
+      "Blower motor replacement",
+      "Blend door actuator replacement",
+      "Cabin temperature control diagnostics"
+    ]
+  },
+  {
+    "id": "fuel-ignition",
+    "name": "Fuel & Ignition Systems",
+    "services": [
+      "Fuel pump diagnostics and replacement",
+      "Fuel injector diagnostics and replacement",
+      "Fuel filter replacement",
+      "Fuel pressure testing",
+      "Fuel line repairs",
+      "Throttle body service",
+      "Ignition coil replacement",
+      "Spark plug replacement",
+      "Ignition misfire diagnosis",
+      "Fuel system cleaning where appropriate"
+    ]
+  },
+  {
+    "id": "preventive-maintenance",
+    "name": "Preventive Maintenance & General Service",
+    "services": [
+      "Oil and filter changes",
+      "Engine air filter replacement",
+      "Cabin air filter replacement",
+      "Coolant service",
+      "Brake fluid service",
+      "Transmission fluid service",
+      "Differential fluid service",
+      "Spark plugs",
+      "Serpentine belt replacement",
+      "Timing belt maintenance",
+      "Battery maintenance",
+      "Manufacturer-recommended maintenance"
+    ]
+  },
+  {
+    "id": "other-services",
+    "name": "Other Automotive Services",
+    "services": [
+      "Accessory installation",
+      "Dash camera installation",
+      "Backup camera installation",
+      "Remote start installation",
+      "Trailer wiring and electrical",
+      "Minor interior and exterior repairs",
+      "Vehicle customization",
+      "Miscellaneous mechanical repairs",
+      "Other service requests"
+    ]
+  },
+  {
+    "id": "mobile-tint",
+    "name": "Mobile Window Tint",
+    "services": [
+      "Full car tint",
+      "Front windows",
+      "Windshield strip",
+      "Tint removal"
+    ]
+  },
+  {
+    "id": "mobile-body",
+    "name": "Mobile Body Work",
+    "services": [
+      "Dent repair",
+      "Scratch repair",
+      "Bumper repair"
+    ]
+  },
+  {
+    "id": "mobile-paint",
+    "name": "Mobile Paint",
+    "services": [
+      "Touch-up",
+      "Panel paint",
+      "Bumper paint"
+    ]
+  },
+  {
+    "id": "mobile-tires",
+    "name": "Mobile Tires",
+    "services": [
+      "Tire replacement",
+      "Flat repair",
+      "Tire rotation",
+      "Mounting and balancing",
+      "TPMS sensor"
+    ]
+  }
+]

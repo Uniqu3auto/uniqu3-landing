@@ -12,6 +12,29 @@ Before the first touch the splash shows the UNIQU3 wordmark, MOBILE MECHANICS, a
 
 The sign-in screens keep Uniqu3, Switch role, Continue with Google / Apple / Yahoo / phone number, Email, Password, Show password, Continue, and “New here? Create account”. Google, Apple, Yahoo, and phone are visible and not wired. Tapping one shows: “This sign-in option is coming soon. Please use email for now.”
 
+## Ported, pending owner review
+
+These pages were brought over from the app export and adapted for the static site. They are not the four approved screens.
+
+| Page | Route |
+| --- | --- |
+| Marketing home | `/` |
+| Create account | `/login/customer/create-account`, `/login/mechanic/create-account` |
+| Forgot and reset password | `/login/customer/forgot-password`, `/login/mechanic/forgot-password`, and the reset pages |
+| ZIP code and result | `/login/customer/zip`, `/login/mechanic/zip` |
+| Customer and mechanic homes | `/customer`, `/mechanic` |
+| Profiles | `/customer/profile`, `/mechanic/profile` |
+| Nine-step booking | `/book` |
+| Booking confirmation | `/book/confirmation` |
+| Search | `/search` |
+| Describe the problem | `/describe` |
+| See-all grids | `/browse/categories`, `/browse/mobile`, `/browse/popular`, `/browse/quick`, `/browse/road-trip`, `/browse/winter` |
+| Arrival preview | `/preview/on-the-way` |
+| Account, inbox, bookings placeholders | `/account`, `/inbox`, `/bookings` |
+| Privacy and terms | `/legal/privacy`, `/legal/terms` |
+| Owner stats | `/owner/stats` |
+| Previous marketing page | `/about` |
+
 ## Awaiting approval
 
 Built in this run, not yet approved:

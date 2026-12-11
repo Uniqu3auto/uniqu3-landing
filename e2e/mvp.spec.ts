@@ -43,9 +43,8 @@ test.afterAll(async () => {
 });
 
 test("splash hides the swipe line until the first touch", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "UNIQU3" })).toBeVisible();
-  await expect(page.getByText("MOBILE MECHANICS")).toBeVisible();
+  await page.goto("/login");
+  await expect(page.getByRole("img", { name: "UNIQU3 Mobile Mechanics" })).toBeVisible();
   await expect(page.getByText("Browse without signing in")).toBeVisible();
   await expect(page.getByText("© 2026 Uniqu3 Auto. All Rights Reserved.")).toBeVisible();
   await expect(page.getByTestId("swipe-hint")).toHaveCount(0);
@@ -71,7 +70,7 @@ test("splash hides the swipe line until the first touch", async ({ page }) => {
 });
 
 test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/login");
   const box = await page.locator("main.splash").boundingBox();
   if (!box) throw new Error("splash missing");
   const y = box.y + 220;
@@ -81,7 +80,7 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
   await page.mouse.move(x + 48, y, { steps: 6 });
   await shot(page, "splash-mid-swipe-390");
   await page.mouse.up();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/login\/?$/);
 
   await page.mouse.move(x, y);
   await page.mouse.down();
@@ -89,25 +88,25 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
   await page.mouse.up();
   await expect(page).toHaveURL(/\/login\/customer/);
 
-  await page.goto("/");
+  await page.goto("/login");
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x - 140, y, { steps: 8 });
   await page.mouse.up();
   await expect(page).toHaveURL(/\/login\/mechanic/);
 
-  await page.goto("/");
+  await page.goto("/login");
   await page.keyboard.press("ArrowRight");
   await expect(page).toHaveURL(/\/login\/customer/);
-  await page.goto("/");
+  await page.goto("/login");
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/\/login\/mechanic/);
 
-  await page.goto("/");
+  await page.goto("/login");
   await reveal(page);
   await page.getByRole("button", { name: "Customer" }).click();
   await expect(page).toHaveURL(/\/login\/customer/);
-  await page.goto("/");
+  await page.goto("/login");
   await reveal(page);
   await page.getByRole("button", { name: "Mechanic" }).click();
   await expect(page).toHaveURL(/\/login\/mechanic/);
@@ -115,7 +114,7 @@ test("swipe, arrows, and bubbles open the matching sign-in", async ({ page }) =>
 
 test("reduced motion still navigates on a swipe", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/login");
   const box = await page.locator("main.splash").boundingBox();
   if (!box) throw new Error("splash missing");
   const y = box.y + 220;
@@ -132,7 +131,7 @@ test("sign-in keeps the provider buttons and explains they are not ready", async
   await expect(page.getByText("Uniqu3", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Switch role" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Show password" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "New here? Create account" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "New here? Create account" })).toBeVisible();
   for (const label of ["Continue with Google", "Continue with Apple", "Continue with Yahoo", "Continue with phone number"]) {
     await expect(page.getByRole("button", { name: label })).toBeVisible();
   }
@@ -144,18 +143,19 @@ test("sign-in keeps the provider buttons and explains they are not ready", async
   await expect(page.getByText("MECHANIC")).toBeVisible();
   await shot(page, "mechanic-login-390");
   await page.getByRole("link", { name: "Switch role" }).click();
-  await expect(page).toHaveURL(/\/login\/customer/);
+  await expect(page).toHaveURL(/\/login\/?$/);
 });
 
 test("customer account, ZIP result, login, logout, and forgot password", async ({ page }) => {
   const account = person("customer");
   await page.goto("/login/customer/create-account");
   await shot(page, "customer-sign-up-390");
-  await page.getByLabel("Full name").fill(account.name);
+  await page.getByLabel("First name").fill("Casey");
+  await page.getByLabel("Last name").fill("Customer");
   await page.getByLabel("Phone number").fill(account.phone);
   await page.getByLabel("Email").fill(account.email);
   await page.getByLabel("Password").fill(account.password);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your ZIP code" })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: /Keep me updated/ })).not.toBeChecked();
   await page.getByLabel("ZIP code").fill("22030");
@@ -221,11 +221,12 @@ test("mechanic account reaches the same ZIP result", async ({ page }) => {
   const account = person("mechanic");
   await page.goto("/login/mechanic/create-account");
   await shot(page, "mechanic-sign-up-390");
-  await page.getByLabel("Full name").fill(account.name);
+  await page.getByLabel("First name").fill("Morgan");
+  await page.getByLabel("Last name").fill("Mechanic");
   await page.getByLabel("Phone number").fill(account.phone);
   await page.getByLabel("Email").fill(account.email);
   await page.getByLabel("Password").fill(account.password);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("ZIP code").fill("22030");
   await page.getByLabel("Street").fill("20 Shop Rd");
   await page.getByLabel("City").fill("Fairfax");
@@ -254,11 +255,12 @@ test("mechanic account reaches the same ZIP result", async ({ page }) => {
 test("a customer cannot use mechanic pages and the reverse", async ({ page }) => {
   const customer = person("customer");
   await page.goto("/login/customer/create-account");
-  await page.getByLabel("Full name").fill(customer.name);
+  await page.getByLabel("First name").fill("Casey");
+  await page.getByLabel("Last name").fill("Customer");
   await page.getByLabel("Phone number").fill(customer.phone);
   await page.getByLabel("Email").fill(customer.email);
   await page.getByLabel("Password").fill(customer.password);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your ZIP code" })).toBeVisible();
   await page.goto("/mechanic");
   await expect(page.getByTestId("role-blocked")).toBeVisible();
@@ -267,11 +269,12 @@ test("a customer cannot use mechanic pages and the reverse", async ({ page }) =>
 
   const mechanic = person("mechanic");
   await page.goto("/login/mechanic/create-account");
-  await page.getByLabel("Full name").fill(mechanic.name);
+  await page.getByLabel("First name").fill("Morgan");
+  await page.getByLabel("Last name").fill("Mechanic");
   await page.getByLabel("Phone number").fill(mechanic.phone);
   await page.getByLabel("Email").fill(mechanic.email);
   await page.getByLabel("Password").fill(mechanic.password);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your ZIP code" })).toBeVisible();
   await page.goto("/customer");
   await expect(page.getByTestId("role-blocked")).toBeVisible();
@@ -281,11 +284,12 @@ test("a customer cannot use mechanic pages and the reverse", async ({ page }) =>
 test("owner stats separate tracked history from counted visits", async ({ page }) => {
   const account = person("customer");
   await page.goto("/login/customer/create-account");
-  await page.getByLabel("Full name").fill(account.name);
+  await page.getByLabel("First name").fill("Casey");
+  await page.getByLabel("Last name").fill("Customer");
   await page.getByLabel("Phone number").fill(account.phone);
   await page.getByLabel("Email").fill(account.email);
   await page.getByLabel("Password").fill(account.password);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("ZIP code").fill("22030");
   await page.getByLabel("Street").fill("10 Main St");
   await page.getByLabel("City").fill("Fairfax");
@@ -340,6 +344,31 @@ test("page visits store a source and never a full referrer", async ({ browser })
   const wide = await directPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
   expect(wide).toBe(true);
   await direct.close();
+});
+
+test("ported pages at 390px", async ({ page }) => {
+  const pages: [string, string][] = [
+    ["/", "home-390"],
+    ["/search", "search-390"],
+    ["/describe", "describe-390"],
+    ["/book", "book-step-1-390"],
+    ["/book/confirmation", "book-confirmation-390"],
+    ["/browse/categories", "browse-categories-390"],
+    ["/browse/mobile", "browse-mobile-390"],
+    ["/preview/on-the-way", "arrival-preview-390"],
+    ["/account", "account-390"],
+    ["/inbox", "inbox-390"],
+    ["/bookings", "bookings-390"],
+    ["/legal/privacy", "privacy-390"],
+    ["/legal/terms", "terms-390"],
+    ["/about", "about-390"],
+  ];
+  for (const [path, name] of pages) {
+    await page.goto(path);
+    await shot(page, name);
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    expect(fits, path).toBe(true);
+  }
 });
 
 test("layouts at 320 and 390 do not overflow sideways", async ({ page }) => {

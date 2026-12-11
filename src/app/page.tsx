@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 
-import { Splash } from "@/components/Splash";
+import { MarketingHome } from "@/components/marketing-home";
+import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
-  title: "UNIQU3 — Mobile Mechanics",
+  title: "UNIQU3",
+  description: "Repairs at your car, wherever it is parked.",
 };
 
 export default function Page() {
-  return <Splash />;
+  return (
+    <SiteShell>
+      <MarketingHome />
+    </SiteShell>
+  );
 }
