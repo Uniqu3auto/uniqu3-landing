@@ -6,6 +6,7 @@ const TILES = [
   { title: "Body", href: "/book?fresh=1&category=mobile-body", icon: "panel" },
   { title: "Paint", href: "/book?fresh=1&category=mobile-paint", icon: "spray" },
   { title: "Tires", href: "/book?fresh=1&category=mobile-tires", icon: "tire" },
+  { title: "Detailing", href: "/book?fresh=1&category=mobile-detailing", icon: "sparkle" },
 ] as const;
 
 function Icon({ name }: { name: string }) {
@@ -42,6 +43,14 @@ function Icon({ name }: { name: string }) {
       </svg>
     );
   }
+  if (name === "sparkle") {
+    return (
+      <svg {...common} aria-hidden>
+        <path d="M10 4c.6 3.4 2.6 5.4 6 6-3.4.6-5.4 2.6-6 6-.6-3.4-2.6-5.4-6-6 3.4-.6 5.4-2.6 6-6z" />
+        <path d="M18 14c.3 1.6 1.1 2.4 2.5 2.7-1.4.3-2.2 1.1-2.5 2.7-.3-1.6-1.1-2.4-2.5-2.7 1.4-.3 2.2-1.1 2.5-2.7z" />
+      </svg>
+    );
+  }
   return (
     <svg {...common} aria-hidden>
       <path d="M14 7 17 10 9 18H6v-3z" />
@@ -56,7 +65,7 @@ export function ServiceTiles() {
       <h2 id="service-tiles" className="text-3xl font-semibold tracking-tight md:text-5xl">
         What do you need?
       </h2>
-      <p className="mt-1 text-2xl font-semibold text-charcoal md:text-3xl">Mechanics, tint, body, paint, and tires.</p>
+      <p className="mt-1 text-2xl font-semibold text-charcoal md:text-3xl">Mechanics, tint, body, paint, tires, and detailing.</p>
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
         {TILES.map((tile) => (
           <Link

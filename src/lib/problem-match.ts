@@ -13,6 +13,10 @@ const RULES: { test: RegExp; names: string[] }[] = [
     test: /tint|window film/,
     names: ["Full car tint", "Front windows", "Tint removal"],
   },
+  {
+    test: /detail|car wash|wash my car|clean my car|interior clean|vacuum/,
+    names: ["Interior and exterior detailing", "Interior detailing", "Exterior detailing"],
+  },
   { test: /\bdent\b/, names: ["Dent repair", "Scratch repair"] },
   { test: /scratch/, names: ["Scratch repair", "Touch-up"] },
   { test: /bumper/, names: ["Bumper repair", "Bumper paint"] },

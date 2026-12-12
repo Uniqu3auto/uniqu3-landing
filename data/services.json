@@ -268,5 +268,14 @@
       "Mounting and balancing",
       "TPMS sensor"
     ]
+  },
+  {
+    "id": "mobile-detailing",
+    "name": "Mobile Detailing",
+    "services": [
+      "Interior detailing",
+      "Exterior detailing",
+      "Interior and exterior detailing"
+    ]
   }
 ]

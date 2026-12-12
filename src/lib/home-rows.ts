@@ -19,6 +19,11 @@ function photo(file: string, title: string, href: string, alt: string): HomeCard
   return { title, href, image: `/images/stock/unique/${file}`, alt };
 }
 
+/** Same card, using one of the owner's own job photos. */
+function jobPhoto(file: string, title: string, href: string, alt: string): HomeCard {
+  return { title, href, image: `/assets/jobs/${file}`, alt };
+}
+
 export const HERO = {
   src: "/images/hero/volvo-v8-768.jpg",
   srcSet: "/images/hero/volvo-v8-480.jpg 480w, /images/hero/volvo-v8-768.jpg 768w, /images/hero/volvo-v8-1140.jpg 1140w",
@@ -60,6 +65,7 @@ export const HOME_ROWS: HomeRow[] = [
       photo("body-glass.jpg", "Body work", "/book?fresh=1&category=mobile-body", "Broken car window glass and a dented roof"),
       photo("paint-car.jpg", "Paint", "/book?fresh=1&category=mobile-paint", "Painted car bodywork and a bumper"),
       photo("spare-tire.jpg", "Tires", "/book?fresh=1&category=mobile-tires", "A spare tire and wheel on a car"),
+      jobPhoto("job_33.jpg", "Detailing", "/book?fresh=1&category=mobile-detailing", "A clean car parked in an alley"),
     ],
   },
   {

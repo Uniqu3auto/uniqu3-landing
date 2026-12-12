@@ -82,7 +82,7 @@ export function MarketingHome() {
 
       <section className="relative mx-5 my-10 overflow-hidden bg-gold px-6 py-8 text-charcoal md:mx-auto md:max-w-6xl" style={{ clipPath: "polygon(0 10%, 100% 0, 100% 90%, 0 100%)" }}>
         <h2 className="text-3xl font-semibold">Ready for a visit?</h2>
-        <p className="mt-2 max-w-xl text-sm">Book a mobile mechanic, or tint, body, paint, and tires, at the car.</p>
+        <p className="mt-2 max-w-xl text-sm">Book a mobile mechanic, or tint, body, paint, tires, and detailing, at the car.</p>
         <Link href="/book?fresh=1" className="mt-5 inline-flex rounded-full bg-charcoal px-5 py-3 text-sm font-semibold text-white">
           Book now
         </Link>

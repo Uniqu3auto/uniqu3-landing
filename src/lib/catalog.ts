@@ -34,6 +34,7 @@ const SUMMARIES: Record<string, string> = {
   "mobile-body": "Dents, scratches, and bumpers.",
   "mobile-paint": "Touch-up and panel paint at the car.",
   "mobile-tires": "Tires, flats, and sensors at the car.",
+  "mobile-detailing": "Interior and exterior detailing, done where your car is parked.",
 };
 
 function slug(name: string): string {

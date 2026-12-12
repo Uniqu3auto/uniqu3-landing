@@ -362,7 +362,7 @@ export function BookingFlow({
                         {item.id.includes("hvac") ? <path d="M12 4v16M6 8l12 8M6 16 18 8" /> : null}
                         {item.id.includes("fuel") ? <path d="M9 4h4v10a2 2 0 1 1-4 0zM15 8h2v6" /> : null}
                         {item.id.includes("maintenance") ? <path d="M14 6 18 10 9 19H5v-4z" /> : null}
-                        {item.id.includes("other") || item.id.includes("tint") || item.id.includes("body") || item.id.includes("paint") ? <path d="M5 7h14v10H5z" /> : null}
+                        {item.id.includes("other") || item.id.includes("tint") || item.id.includes("body") || item.id.includes("paint") || item.id.includes("detailing") ? <path d="M5 7h14v10H5z" /> : null}
                       </svg>
                     </span>
                     <span>
