@@ -81,16 +81,7 @@ export function SplashScreen() {
       />
       {hint ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 z-20 text-center text-white" data-testid="splash-hint">
-          <p className="splash-hint-line" data-testid="swipe-hint">
-            <span className={reduceMotion ? "text-gold" : "splash-nudge-left text-gold"} aria-hidden>
-              &lt;
-            </span>
-            {" Swipe Left For Mechanics - Swipe Right For Customers "}
-            <span className={reduceMotion ? "text-gold" : "splash-nudge-right text-gold"} aria-hidden>
-              &gt;
-            </span>
-          </p>
-          <div className="pointer-events-auto mt-4 flex justify-center gap-3">
+          <div className="pointer-events-auto flex justify-center gap-3">
             <button type="button" className="rounded-full border border-gold/70 px-4 py-2 text-sm text-white" onClick={() => go("mechanic")}>
               Mechanic
             </button>
