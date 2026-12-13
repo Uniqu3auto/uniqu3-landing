@@ -6,12 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { LEGAL_FOOTER } from "@/lib/copy";
 import { recordClick } from "@/lib/track-click";
 
-const GUEST_ZIP_PATH = "/zip";
-
 export function SplashScreen() {
   const router = useRouter();
   const [hint, setHint] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [browseSoon, setBrowseSoon] = useState(false);
   const startX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -105,12 +104,23 @@ export function SplashScreen() {
         type="button"
         className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap px-2 text-sm text-[#E7E2D6]"
         onClick={() => {
+          // Browsing without an account stays off until the MVP is finished:
+          // log the click as before, but stay on the splash and show a note.
           recordClick("browse_without_signin");
-          router.push(GUEST_ZIP_PATH);
+          setBrowseSoon(true);
         }}
       >
         Browse without signing in
       </button>
+      {browseSoon ? (
+        <p
+          role="status"
+          data-testid="browse-coming-soon"
+          className="absolute bottom-[4.25rem] left-1/2 z-20 w-max max-w-[90vw] -translate-x-1/2 text-center text-sm text-[#E7E2D6]"
+        >
+          Browsing is coming soon. Please sign in for now.
+        </p>
+      ) : null}
       <p className="absolute inset-x-0 bottom-3 z-20 text-center text-[10px] text-white/40">{LEGAL_FOOTER}</p>
     </main>
   );
